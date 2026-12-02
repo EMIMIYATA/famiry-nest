@@ -900,4 +900,29 @@ renderProperties();
 </script>
 
 </body>
+  
+<script>
+function fixImages() {
+  document.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src');
+    if (src && src.startsWith('images/')) {
+      img.setAttribute('src', src.replace('images/', ''));
+    }
+  });
+}
+new MutationObserver(fixImages).observe(document.body, {
+  childList: true,
+  subtree: true
+});
+fixImages();
+</script>
+
+<style>
+.hero {
+  background-image:
+    linear-gradient(0deg, rgba(22,35,25,.65), rgba(22,35,25,.03)),
+    url("family-hero.jpg");
+}
+</style>
+
 </html>

@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FamilyNest | 家族の未来を選ぶ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+  --cream: #F8F5EF;
+  --green: #456858;
+  --sage: #A7B6A0;
+  --beige: #E8DFD2;
+  --text: #292E2A;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Noto Sans JP", sans-serif;
+  padding-bottom: 90px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: var(--cream);
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.icon-button {
+  background: transparent;
+  border: 0;
+  color: var(--text);
+}
+
+.hero {
+  min-height: 510px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px 7%;
+  background:
+    linear-gradient(0deg,
+      rgba(22,35,25,.65),
+      rgba(22,35,25,.03)),
+    url("images/family-hero.jpg")
+    center / cover;
+  color: white;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 850px;
+}
+
+.eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 3px;
+  font-size: 15px;
+}
+
+.hero h1 {
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 500;
+  line-height: 1.65;
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-radius: 40px;
+  padding: 15px 20px;
+  margin-top: 25px;
+  color: var(--text);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.search-box button {
+  border: none;
+  background: var(--green);
+  color: white;
+  border-radius: 25px;
+  padding: 10px 20px;
+}
+
+.quick-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 22px 5%;
+}
+
+.quick-menu button {
+  background: white;
+  border: 1px solid var(--beige);
+  border-radius: 18px;
+  padding: 18px 4px;
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.quick-menu svg {
+  display: block;
+  margin: 0 auto 9px;
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.4;
+}
+
+.section {
+  padding: 28px 6%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-label {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--green);
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.section h2 {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 25px;
+  margin: 8px 0 20px;
+}
+
+.section-description {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.9;
+}
+
+.city-card {
+  position: relative;
+  height: 240px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  background: #A7B6A0;
+}
+
+.city-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 25%, rgba(0,0,0,.6)
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+}
+
+.city-overlay h3 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.city-overlay p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(260px, 1fr)
+  );
+  gap: 20px;
+}
+
+.property-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+}
+
+.property-photo {
+  position: relative;
+  height: 220px;
+}
+
+.property-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.favorite {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: 0;
+  background: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+
+.favorite.active svg {
+  fill: #456858;
+}
+
+.property-info {
+  padding: 20px;
+}
+
+.price {
+  font-family: "Noto Serif JP", serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.price small {
+  font-size: 12px;
+}
+
+.property-info p {
+  font-size: 13px;
+}
+
+.facilities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.facility {
+  background: var(--cream);
+  padding: 12px 3px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.facility svg {
+  display: block;
+  margin: 0 auto 5px;
+  color: var(--green);
+  stroke-width: 1.5;
+}
+
+.primary-button {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+}
+
+.lifestyle {
+  background: #E9EDE5;
+  padding: 45px 6%;
+  text-align: center;
+}
+
+.lifestyle h2 {
+  font-family: "Noto Serif JP", serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.lifestyle p {
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255,255,255,.97);
+  border-top: 1px solid var(--beige);
+  padding: 12px 4px
+    calc(12px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: #777;
+  font-size: 10px;
+}
+
+.bottom-nav svg {
+  display: block;
+  margin: 0 auto 5px;
+  stroke-width: 1.5;
+}
+
+.bottom-nav .active {
+  color: var(--green);
+}
+
+dialog {
+  width: min(90%, 480px);
+  border: none;
+  border-radius: 24px;
+  padding: 25px;
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.45);
+}
+
+dialog select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--beige);
+  border-radius: 10px;
+  margin: 8px 0 18px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .quick-menu {
+    max-width: 850px;
+    margin: auto;
+  }
+
+  .city-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="icon-button"
+    onclick="openFilters()"
+    aria-label="メニュー">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <div class="logo">FamilyNest</div>
+
+  <button class="icon-button"
+    onclick="showFavorites()"
+    aria-label="お気に入り">
+    <i data-lucide="heart"></i>
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">
+      FIND YOUR FAMILY'S NEW LIFE.
+    </div>
+
+    <h1>
+      家を選ぶ。<br>
+      家族の未来を選ぶ。
+    </h1>
+
+    <p>
+      大切な人と暮らす街。<br>
+      家族にぴったりの住まいを見つけよう。
+    </p>
+
+    <form class="search-box"
+      onsubmit="searchProperties(event)">
+      <i data-lucide="search"></i>
+
+      <input id="searchInput"
+        placeholder="エリア・駅名で検索">
+
+      <button type="submit">検索</button>
+    </form>
+  </div>
+</section>
+
+<div class="quick-menu">
+  <button onclick="openFilters()">
+    <i data-lucide="house"></i>
+    エリアから<br>探す
+  </button>
+
+  <button onclick="focusSearch()">
+    <i data-lucide="train-front"></i>
+    駅から<br>探す
+  </button>
+
+  <button onclick="openMap()">
+    <i data-lucide="map-pin"></i>
+    地図から<br>探す
+  </button>
+
+  <button onclick="showFavorites()">
+    <i data-lucide="heart"></i>
+    お気に入り
+  </button>
+</div>
+
+<section class="section">
+  <div class="section-label">
+    DISCOVER YOUR NEIGHBORHOOD
+  </div>
+
+  <h2>家族で暮らしたい街</h2>
+
+  <p class="section-description">
+    緑豊かな公園、教育環境、毎日の便利さ。
+    家族のライフスタイルに合った街を探しましょう。
+  </p>
+
+  <div class="city-grid">
+    <article class="city-card">
+      <img src="images/setagaya.jpg"
+        alt="緑豊かな住宅街">
+      <div class="city-overlay">
+        <small>TOKYO</small>
+        <h3>世田谷区</h3>
+        <p>自然と都市が調和する暮らし</p>
+      </div>
+    </article>
+
+    <article class="city-card">
+      <img src="images/yokohama.jpg"
+        alt="横浜の街並み">
+      <div class="city-overlay">
+        <small>KANAGAWA</small>
+        <h3>横浜</h3>
+        <p>家族で楽しむ、豊かな日常</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="properties">
+  <div class="section-label">
+    CURATED FAMILY HOMES
+  </div>
+
+  <h2 id="resultTitle">家族におすすめの住まい</h2>
+
+  <p class="section-description">
+    以下はデザイン確認用のサンプル物件です。
+  </p>
+
+  <div class="property-grid" id="propertyGrid">
+  </div>
+</section>
+
+<section class="lifestyle">
+  <div class="section-label">
+    MORE THAN A HOME
+  </div>
+
+  <h2>
+    住まいの先にある、<br>
+    家族のしあわせ。
+  </h2>
+
+  <p>
+    学校までの道のり。<br>
+    子どもと遊ぶ公園。<br>
+    家族で過ごす休日。<br><br>
+    新しい暮らしを、ここから。
+  </p>
+</section>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="goHome()">
+    <i data-lucide="house"></i>
+    ホーム
+  </button>
+
+  <button onclick="openMap()">
+    <i data-lucide="map-pin"></i>
+    マップ
+  </button>
+
+  <button onclick="showFavorites()">
+    <i data-lucide="heart"></i>
+    お気に入り
+  </button>
+
+  <button onclick="showComparison()">
+    <i data-lucide="scale"></i>
+    比較
+  </button>
+
+  <button onclick="openAccount()">
+    <i data-lucide="user-round"></i>
+    マイページ
+  </button>
+</nav>
+
+<dialog id="filterDialog">
+  <h2>住まいの検索条件</h2>
+
+  <label>エリア</label>
+  <select id="area">
+    <option value="">すべて</option>
+    <option>東京都</option>
+    <option>神奈川県</option>
+    <option>埼玉県</option>
+    <option>千葉県</option>
+    <option>大阪府</option>
+    <option>愛知県</option>
+    <option>福岡県</option>
+  </select>
+
+  <label>家賃上限</label>
+  <select id="rent">
+    <option value="999">指定なし</option>
+    <option value="10">10万円</option>
+    <option value="15">15万円</option>
+    <option value="20">20万円</option>
+    <option value="30">30万円</option>
+  </select>
+
+  <label>間取り</label>
+  <select id="layout">
+    <option value="">指定なし</option>
+    <option>2LDK</option>
+    <option>3LDK</option>
+    <option>4LDK</option>
+  </select>
+
+  <label>
+    <input type="checkbox" id="nearSchool">
+    小学校まで徒歩10分以内
+  </label>
+
+  <br><br>
+
+  <label>
+    <input type="checkbox" id="nearPark">
+    公園まで徒歩5分以内
+  </label>
+
+  <br><br>
+
+  <button class="primary-button"
+    onclick="applyFilters()">
+    この条件で探す
+  </button>
+
+  <button class="icon-button"
+    onclick="filterDialog.close()">
+    閉じる
+  </button>
+</dialog>
+
+<dialog id="detailDialog">
+  <div id="detailContent"></div>
+  <button class="primary-button"
+    onclick="detailDialog.close()">
+    閉じる
+  </button>
+</dialog>
+
+<script>
+const properties = [
+  {
+    id: 1,
+    name: "グリーンテラス世田谷",
+    area: "東京都",
+    station: "用賀駅",
+    rent: 15.5,
+    layout: "3LDK",
+    size: 72.3,
+    school: 5,
+    park: 3,
+    market: 7,
+    image: "images/property-01.jpg"
+  },
+  {
+    id: 2,
+    name: "フォレストレジデンス横浜",
+    area: "神奈川県",
+    station: "センター北駅",
+    rent: 13.8,
+    layout: "3LDK",
+    size: 68.5,
+    school: 8,
+    park: 2,
+    market: 5,
+    image: "images/property-02.jpg"
+  }
+];
+
+let favorites = [];
+
+try {
+  favorites = JSON.parse(
+    localStorage.getItem("familyNestFavorites")
+    || "[]"
+  );
+} catch {
+  favorites = [];
+}
+
+let currentList = properties;
+let currentTitle = "家族におすすめの住まい";
+let favoritesOnly = false;
+
+function renderProperties(
+  list = properties,
+  title = "家族におすすめの住まい"
+) {
+  currentList = list;
+  currentTitle = title;
+
+  document.getElementById("resultTitle")
+    .textContent = title;
+
+  document.getElementById("propertyGrid")
+    .innerHTML = list.length
+    ? list.map(p => `
+      <article class="property-card">
+
+        <div class="property-photo">
+          <img src="${p.image}" alt="${p.name}">
+
+          <button
+            class="favorite ${
+              favorites.includes(p.id) ? "active" : ""
+            }"
+            onclick="toggleFavorite(${p.id})"
+            aria-label="お気に入り">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+
+        <div class="property-info">
+          <div class="price">
+            ${p.rent}万円<small> / 月</small>
+          </div>
+
+          <p>${p.name}</p>
+          <p>${p.layout} ｜ ${p.size}㎡</p>
+          <p>${p.area}・${p.station}</p>
+
+          <div class="facilities">
+            <div class="facility">
+              <i data-lucide="school"></i>
+              小学校<br>徒歩${p.school}分
+            </div>
+
+            <div class="facility">
+              <i data-lucide="trees"></i>
+              公園<br>徒歩${p.park}分
+            </div>
+
+            <div class="facility">
+              <i data-lucide="shopping-cart"></i>
+              スーパー<br>徒歩${p.market}分
+            </div>
+          </div>
+
+          <button class="primary-button"
+            onclick="showDetail(${p.id})">
+            暮らしの詳細を見る
+          </button>
+        </div>
+      </article>
+    `).join("")
+    : "<p>条件に合うサンプル物件がありません。</p>";
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleFavorite(id) {
+  favorites = favorites.includes(id)
+    ? favorites.filter(x => x !== id)
+    : [...favorites, id];
+
+  localStorage.setItem(
+    "familyNestFavorites",
+    JSON.stringify(favorites)
+  );
+
+  if (favoritesOnly) {
+    showFavorites();
+  } else {
+    renderProperties(currentList, currentTitle);
+  }
+}
+
+function showFavorites() {
+  favoritesOnly = true;
+
+  renderProperties(
+    properties.filter(p => favorites.includes(p.id)),
+    "お気に入りの住まい"
+  );
+
+  scrollToProperties();
+}
+
+function searchProperties(event) {
+  event.preventDefault();
+  favoritesOnly = false;
+
+  const keyword = document
+    .getElementById("searchInput")
+    .value.trim();
+
+  renderProperties(
+    properties.filter(p =>
+      `${p.name}${p.area}${p.station}`
+        .includes(keyword)
+    ),
+    "検索結果"
+  );
+
+  scrollToProperties();
+}
+
+function openFilters() {
+  document.getElementById("filterDialog").showModal();
+}
+
+function applyFilters() {
+  favoritesOnly = false;
+
+  const area = document.getElementById("area").value;
+  const rent = Number(
+    document.getElementById("rent").value
+  );
+  const layout = document.getElementById("layout").value;
+  const school = document.getElementById("nearSchool").checked;
+  const park = document.getElementById("nearPark").checked;
+
+  renderProperties(
+    properties.filter(p =>
+      (!area || p.area === area) &&
+      p.rent <= rent &&
+      (!layout || p.layout === layout) &&
+      (!school || p.school <= 10) &&
+      (!park || p.park <= 5)
+    ),
+    "条件に合う住まい"
+  );
+
+  document.getElementById("filterDialog").close();
+  scrollToProperties();
+}
+
+function showDetail(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById("detailContent")
+    .innerHTML = `
+      <img src="${p.image}"
+        alt="${p.name}"
+        style="width:100%;border-radius:16px">
+
+      <h2>${p.name}</h2>
+
+      <div class="price">${p.rent}万円 / 月</div>
+
+      <p>${p.layout} ｜ ${p.size}㎡</p>
+
+      <h3>周辺の暮らし</h3>
+
+      <p>小学校まで徒歩${p.school}分</p>
+      <p>公園まで徒歩${p.park}分</p>
+      <p>スーパーまで徒歩${p.market}分</p>
+
+      <p style="font-size:12px;color:#777">
+        ※サンプル物件・サンプル距離です。
+      </p>
+    `;
+
+  document.getElementById("detailDialog").showModal();
+}
+
+function showComparison() {
+  const list = properties.filter(
+    p => favorites.includes(p.id)
+  );
+
+  document.getElementById("detailContent")
+    .innerHTML = `
+      <h2>家族の暮らし比較</h2>
+      ${list.length ? list.map(p => `
+        <h3>${p.name}</h3>
+        <p>家賃：${p.rent}万円</p>
+        <p>小学校：徒歩${p.school}分</p>
+        <p>公園：徒歩${p.park}分</p>
+        <hr>
+      `).join("") :
+      "<p>比較する物件をお気に入りに追加してください。</p>"}
+    `;
+
+  document.getElementById("detailDialog").showModal();
+}
+
+function openMap() {
+  alert("地図APIとの接続後に利用できます。");
+}
+
+function openAccount() {
+  alert("会員認証との接続後に利用できます。");
+}
+
+function focusSearch() {
+  document.getElementById("searchInput").focus();
+}
+
+function scrollToProperties() {
+  document.getElementById("properties")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+function goHome() {
+  favoritesOnly = false;
+  renderProperties();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderProperties();
+</script>
+
+</body>
+</html>
